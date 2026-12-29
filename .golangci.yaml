@@ -2,11 +2,13 @@ version: "2"
 linters:
   default: none
   enable:
+    - arangolint
     - asasalint
     - asciicheck
     - bidichk
     - bodyclose
     - canonicalheader
+    - clickhouselint
     - containedctx
     - contextcheck
     - copyloopvar
@@ -16,6 +18,7 @@ linters:
     - dupl
     - dupword
     - durationcheck
+    - embeddedstructfieldcheck
     - err113
     - errcheck
     - errchkjson
@@ -37,7 +40,9 @@ linters:
     - goconst
     - gocritic
     - gocyclo
+    - godoclint
     - godot
+    - godox
     - goheader
     - gomoddirectives
     - gomodguard_v2
@@ -52,12 +57,14 @@ linters:
     - ineffassign
     - interfacebloat
     - intrange
+    - iotamixing
     - lll
     - loggercheck
     - maintidx
     - makezero
     - mirror
     - misspell
+    - modernize
     - musttag
     - nakedret
     - nestif
@@ -67,6 +74,7 @@ linters:
     - nlreturn
     - noctx
     - nolintlint
+    - nonamedreturns
     - nosprintfhostport
     - paralleltest
     - perfsprint
@@ -91,6 +99,7 @@ linters:
     - tparallel
     - unconvert
     - unparam
+    - unqueryvet
     - unused
     - usestdlibvars
     - usetesting
@@ -105,11 +114,6 @@ linters:
       allow-whole-block: false
       branch-max-lines: 2
   exclusions:
-    rules:
-      - linters:
-          - revive
-        path: 'internal/util/*'
-        text: 'var-naming: avoid meaningless package names'
     generated: lax
     paths:
       - third_party$
